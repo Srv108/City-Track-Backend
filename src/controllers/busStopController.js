@@ -93,12 +93,12 @@ module.exports.getNearbyBusStops = async(req,res) =>{
         const allStops = await BusStop.find().populate("routes");
         let nearbyStops = [];
         const { calculateDistance } = require("../utils/locationUtil");
-        
+        const RADIUS_METRES = 3000; // 3 km radius for nearby stops (increased for demo data spread)
+
         for (const stop of allStops) {
             if (stop.location) {
                 const { lat: lat2, lng: lng2 } = stop.location;
                 const distInMetres = calculateDistance(latNum, lngNum, lat2, lng2);
-                const RADIUS_METRES = 3000; // 3 km radius for nearby stops (increased for demo data spread)
                 if (distInMetres < RADIUS_METRES) {
                     nearbyStops.push(stop);
                 }
